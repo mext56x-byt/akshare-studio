@@ -1,0 +1,47 @@
+# ============================================
+#  AKShare Studio 設定ファイル
+#  config/config.yaml にコピーして編集してください
+# ============================================
+
+cache:
+  # 取得したデータをキャッシュする（同じ条件なら再取得しない）
+  enabled: true
+  dir: cache
+  # キャッシュの有効期限（時間）。株価日足なら 12 時間程度が目安
+  ttl_hours: 12
+
+runtime:
+  # 1回のデータ取得のタイムアウト秒数
+  timeout_sec: 120
+  # 失敗時の自動リトライ回数（データ提供元が不安定なことがあるため）
+  max_retries: 3
+  retry_backoff_sec: 2.0
+  # 連続取得時のウェイト（アクセス過多を避ける）
+  throttle_sec: 0.8
+
+display:
+  # 表に表示する最大行数
+  max_rows: 2000
+  # チャートの既定の種類: line / candlestick
+  default_chart: candlestick
+  # 移動平均線の期間（空リストなら非表示）
+  moving_averages: [5, 25, 75]
+
+export:
+  # 書き出し先
+  dir: outputs
+  # 既定の書き出し形式: csv / xlsx / parquet
+  default_format: csv
+  # CSV の文字コード（Excelで開くなら utf-8-sig 推奨）
+  csv_encoding: utf-8-sig
+
+ui:
+  port: 8502
+  # 一覧に表示する関数の最大件数（検索タブ）
+  search_limit: 200
+
+logging:
+  level: INFO
+  file: logs/akshare_studio.log
+  max_bytes_mb: 5
+  backup_count: 3
